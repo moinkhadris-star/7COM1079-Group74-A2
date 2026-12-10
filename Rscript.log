@@ -1,0 +1,45 @@
+Rows and columns in raw data: 33396 10 
+Reviews with no state in address (excluded): 660 
+Reviews used in analysis: 14679 
+Stores used in analysis: 13 
+
+Contingency table (counts):
+         Review type
+State     Negative (1-2 stars) Non-negative (3-5 stars)   Sum
+  Florida                 4015                     4635  8650
+  Texas                   2227                     3802  6029
+  Sum                     6242                     8437 14679
+
+Row proportions (share of each state's reviews):
+         Review type
+State     Negative (1-2 stars) Non-negative (3-5 stars)
+  Florida                0.464                    0.536
+  Texas                  0.369                    0.631
+wrote 2.15GB in  0s, 2.15GB/s                                                                                                                                              
+Expected counts:
+         Review type
+State     Negative (1-2 stars) Non-negative (3-5 stars)
+  Florida               3678.3                   4971.7
+  Texas                 2563.7                   3465.3
+
+Chi-square test of independence:
+
+	Pearson's Chi-squared test with Yates' continuity correction
+
+data:  cont_table
+X-squared = 130.19, df = 1, p-value < 2.2e-16
+
+Two-sample test for equality of proportions:
+
+	2-sample test for equality of proportions with continuity correction
+
+data:  neg_counts out of totals
+X-squared = 130.19, df = 1, p-value < 2.2e-16
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ 0.07855021 0.11101084
+sample estimates:
+   prop 1    prop 2 
+0.4641618 0.3693813 
+
+Decision: p-value < 0.05, so H0 is rejected.
