@@ -1,7 +1,7 @@
-Rows and columns in raw data: 33396 10 
-Reviews with no state in address (excluded): 660 
-Reviews used in analysis: 14679 
-Stores used in analysis: 13 
+Rows and columns in raw data: 33396 10
+Reviews with no state in address (excluded): 660
+Reviews used in analysis: 14679
+Stores used in analysis: 13
 
 Contingency table (counts):
          Review type
@@ -15,7 +15,7 @@ Row proportions (share of each state's reviews):
 State     Negative (1-2 stars) Non-negative (3-5 stars)
   Florida                0.464                    0.536
   Texas                  0.369                    0.631
-wrote 2.15GB in  0s, 2.15GB/s                                                                                                                                              
+
 Expected counts:
          Review type
 State     Negative (1-2 stars) Non-negative (3-5 stars)
@@ -39,7 +39,8 @@ alternative hypothesis: two.sided
 95 percent confidence interval:
  0.07855021 0.11101084
 sample estimates:
-   prop 1    prop 2 
-0.4641618 0.3693813 
+   prop 1    prop 2
+0.4641618 0.3693813
 
+Florida minus Texas negative review share: 9.5 percentage points.
 Decision: p-value < 0.05, so H0 is rejected.

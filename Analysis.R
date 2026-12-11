@@ -72,7 +72,7 @@ main_plot <- ggplot(plot_data,
                      labels = function(x) paste0(x * 100, "%")) +
   scale_fill_manual(values = c("Negative (1-2 stars)" = "#c0392b",
                                "Non-negative (3-5 stars)" = "#2e86c1")) +
-  labs(title = "Proportion of negative and non-negative McDonald's stores in Florida and Texas",
+  labs(title = "McDonald's reviews by rating group in Florida and Texas",
        x = "State",
        y = "Proportion of reviews (%)",
        fill = "Review type") +
@@ -83,9 +83,9 @@ ggsave("outputs/figures/main_plot_proportions.png", main_plot,
        width = 8, height = 6, dpi = 300)
 
 # ---- 5. Statistical test ----
-# Two independent groups, categorical outcome (Negative / Non-negative)
-# -> chi-square test of independence on the 2x2 contingency table.
-# All expected counts are far above 5, so the test assumptions are met.
+# Compare the two rating groups across states using the 2x2 contingency table.
+# Expected counts exceed 5 in this dataset. The test also assumes independent
+# reviews, but reviews from the same store may be related.
 chi_result <- chisq.test(cont_table)
 
 cat("\nExpected counts:\n")
@@ -102,6 +102,10 @@ prop_result <- prop.test(neg_counts, totals)
 
 cat("Two-sample test for equality of proportions:\n")
 print(prop_result)
+
+difference <- unname(prop_result$estimate[1] - prop_result$estimate[2])
+cat(sprintf("Florida minus Texas negative review share: %.1f percentage points.\n",
+            100 * difference))
 
 # ---- 6. Decision ----
 alpha <- 0.05
