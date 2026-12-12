@@ -1,7 +1,37 @@
-Rows and columns in raw data: 33396 10
-Reviews with no state in address (excluded): 660
-Reviews used in analysis: 14679
-Stores used in analysis: 13
+Rows and columns in raw data: 33396 10 
+
+Missing or blank fields by column (nonzero counts):
+# A tibble: 1 ├ù 2
+  latitude longitude
+     <int>     <int>
+1      660       660
+Exact duplicate rows: 0 
+
+Review eligibility (mutually exclusive):
+# A tibble: 3 ├ù 2
+  eligibility                              n
+  <chr>                                <int>
+1 Included in Florida-Texas comparison 14679
+2 Other state                          18057
+3 State could not be identified          660
+Reviews with missing or invalid ratings: 0 
+Distinct address values among reviews with unidentified states: 1 
+Unidentified-state reviews missing both coordinates: 660 
+Reviews used in analysis: 14679 
+Stores used in analysis: 13 
+Sample coverage by state:
+# A tibble: 2 ├ù 3
+  state   stores reviews
+  <fct>    <int>   <int>
+1 Florida      7    8650
+2 Texas        6    6029
+
+Descriptive negative-rating percentages across observed stores:
+# A tibble: 2 ├ù 4
+  state   lowest_pct highest_pct equal_store_mean_pct
+  <fct>        <dbl>       <dbl>                <dbl>
+1 Florida       22          72.1                 45.7
+2 Texas         27.2        51.6                 37.1
 
 Contingency table (counts):
          Review type
@@ -39,8 +69,8 @@ alternative hypothesis: two.sided
 95 percent confidence interval:
  0.07855021 0.11101084
 sample estimates:
-   prop 1    prop 2
-0.4641618 0.3693813
+   prop 1    prop 2 
+0.4641618 0.3693813 
 
 Florida minus Texas negative review share: 9.5 percentage points.
 Decision: p-value < 0.05, so H0 is rejected.
